@@ -1,0 +1,12 @@
+{"_id":"gallery-1","_type":"gallery","title":"Pabrik Utama Banyuasin","description":"Fasilitas produksi AMDK MegaVin di Banyuasin, Sumatera Selatan dengan kapasitas produksi yang memadai.","category":"Pabrik","order":1,"isActive":true}
+{"_id":"gallery-2","_type":"gallery","title":"Proses Filtrasi Air","description":"Sistem filtrasi modern yang memastikan air bersih dan berkualitas tinggi sebelum dikemas.","category":"Produksi","order":2,"isActive":true}
+{"_id":"gallery-3","_type":"gallery","title":"Produk Cup & Botol","description":"Varian kemasan MegaVin: Cup 120ml, Cup 240ml, Botol 600ml, dan Botol 1500ml.","category":"Produk","order":3,"isActive":true}
+{"_id":"gallery-4","_type":"gallery","title":"Tim Manajemen","description":"Tim profesional PT Mars Lestari yang berdedikasi menjaga kualitas produk.","category":"Tim","order":4,"isActive":true}
+{"_id":"gallery-5","_type":"gallery","title":"Mesin Pengisian Otomatis","description":"Mesin pengisian dan pengemasan otomatis berteknologi tinggi untuk menjaga higienitas produk.","category":"Produksi","order":5,"isActive":true}
+{"_id":"gallery-6","_type":"gallery","title":"Gudang Penyimpanan","description":"Gudang penyimpanan produk jadi yang terjaga kebersihan dan suhunya.","category":"Pabrik","order":6,"isActive":true}
+{"_id":"gallery-7","_type":"gallery","title":"Sertifikasi SNI","description":"Piagam sertifikasi SNI 01-3553-1996 sebagai bukti komitmen mutu produk AMDK.","category":"Penghargaan","order":7,"isActive":true}
+{"_id":"gallery-8","_type":"gallery","title":"Produk Galon 19L","description":"Kemasan galon 19 liter untuk kebutuhan rumah tangga dan perkantoran.","category":"Produk","order":8,"isActive":true}
+{"_id":"gallery-9","_type":"gallery","title":"Area Produksi","description":"Area produksi yang bersih dan terjaga standar kebersihannya.","category":"Pabrik","order":9,"isActive":true}
+{"_id":"gallery-10","_type":"gallery","title":"Laboratorium QC","description":"Laboratorium Quality Control untuk menguji kualitas air sebelum didistribusikan.","category":"Produksi","order":10,"isActive":true}
+{"_id":"gallery-11","_type":"gallery","title":"Kegiatan CSR","description":"Kegiatan CSR PT Mars Lestari bersama masyarakat sekitar Banyuasin.","category":"Kegiatan","order":11,"isActive":true}
+{"_id":"gallery-12","_type":"gallery","title":"Distribusi Produk","description":"Proses distribusi produk MegaVin ke berbagai wilayah di Sumatera Selatan.","category":"Kegiatan","order":12,"isActive":true}

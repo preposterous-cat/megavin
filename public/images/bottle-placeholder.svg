@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
+  <rect width="200" height="300" fill="#f0f5ff" rx="10"/>
+  <rect x="40" y="30" width="120" height="200" rx="20" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="55" y="45" width="90" height="170" rx="15" fill="#bfdbfe"/>
+  <circle cx="100" cy="120" r="30" fill="#60a5fa" opacity="0.3"/>
+  <circle cx="100" cy="120" r="15" fill="#3b82f6" opacity="0.5"/>
+  <text x="100" y="270" text-anchor="middle" fill="#3b82f6" font-size="14" font-family="sans-serif">Botol 600ml</text>
+</svg>

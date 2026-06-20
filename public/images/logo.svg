@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <!-- Droplet icon -->
+  <path d="M55 95c-19.33 0-35-15.67-35-35 0-26 35-55 35-55s35 29 35 55c0 19.33-15.67 35-35 35z" fill="url(#g1)" opacity="0.9"/>
+  <path d="M55 85c-13.81 0-25-11.19-25-25 0-18.57 25-39.29 25-39.29s25 20.72 25 39.29c0 13.81-11.19 25-25 25z" fill="#ffffff" opacity="0.3"/>
+  <path d="M55 75c-8.28 0-15-6.72-15-15 0-11.14 15-23.57 15-23.57s15 12.43 15 23.57c0 8.28-6.72 15-15 15z" fill="#ffffff" opacity="0.3"/>
+  <!-- Text: MegaVin -->
+  <text x="110" y="68" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="52" fill="#1e3a8a" letter-spacing="2">Mega</text>
+  <text x="110" y="68" font-family="Arial, Helvetica, sans-serif" font-weight="300" font-size="52" fill="#2563eb" letter-spacing="2">Vin</text>
+  <!-- Tagline -->
+  <text x="112" y="95" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#6b7280" letter-spacing="4">AIR MINUM DALAM KEMASAN</text>
+  <!-- Since badge -->
+  <rect x="112" y="100" width="60" height="16" rx="8" fill="#2563eb" opacity="0.1"/>
+  <text x="142" y="112" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#2563eb" text-anchor="middle" font-weight="bold">SEJAK 1994</text>
+</svg>
