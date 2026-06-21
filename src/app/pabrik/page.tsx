@@ -137,7 +137,7 @@ export default async function PabrikPage() {
                         </div>
                       )}
                     </div>
-                    <Badge variant="outline" size="sm">{palembangOffice.hours || palembangOffice.businessHours || 'Senin - Jumat: 08:00 - 17:00 WIB'}</Badge>
+                    <Badge variant="outline" size="sm">{palembangOffice.hours || (typeof palembangOffice.businessHours === 'object' ? `Senin-Jumat: ${palembangOffice.businessHours.weekdays || '08:00-17:00'}` : palembangOffice.businessHours) || 'Senin - Jumat: 08:00 - 17:00 WIB'}</Badge>
                   </div>
                   <div className="rounded-xl overflow-hidden">
                     <MapEmbed query={palembangOffice.address || 'Palembang'} title={palembangOffice.name} height={240} />
