@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ProposalButton } from "@/components/layout/ProposalButton";
 import { OrganizationSchema, LocalBusinessSchema, WebSiteSchema } from "@/components/ui/JsonLd";
 import { CompanyProvider } from "@/lib/company-context";
 import { getCompany, getContactInfo } from "@/lib/sanity/api";
@@ -69,6 +70,7 @@ export default async function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer contactInfo={contactInfo} />
           <WhatsAppButton />
+          <ProposalButton />
         </CompanyProvider>
       </body>
     </html>

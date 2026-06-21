@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposal Website MegaVin — PT Mars Lestari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 40%, #0d9488 100%);
+      color: #fff;
+      padding: 80px 0 64px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto; }
+    .hero .meta { margin-top: 24px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+    .hero .meta span { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+    .hero .meta strong { color: #fff; display: block; font-size: 1rem; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+    .badge-dark {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-title h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .section-title p {
+      color: #64748b;
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, #3b82f6, #14b8a6);
+      border-radius: 2px;
+      margin: 0 auto 16px;
+    }
+
+    /* Tentang */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-text p { margin-bottom: 12px; color: #475569; }
+    .about-text ul { list-style: none; padding: 0; }
+    .about-text li {
+      padding: 6px 0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .about-text li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: linear-gradient(135deg, #3b82f6, #14b8a6);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .about-visual {
+      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .about-visual .mock-device {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 16px 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .about-visual .mock-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      justify-content: center;
+    }
+    .about-visual .mock-bar span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #e2e8f0;
+    }
+    .about-visual .mock-bar span:first-child { background: #ef4444; }
+    .about-visual .mock-bar span:nth-child(2) { background: #fbbf24; }
+    .about-visual .mock-bar span:nth-child(3) { background: #22c55e; }
+    .about-visual .mock-line {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .about-visual .mock-line:nth-child(2) { width: 75%; }
+    .about-visual .mock-line:nth-child(3) { width: 55%; }
+    .about-visual .mock-line:nth-child(4) {
+      width: 90%;
+      background: linear-gradient(90deg, #3b82f6, #93c5fd);
+    }
+    .about-visual .caption { font-size: 0.85rem; color: #94a3b8; margin-top: 12px; }
+
+    /* Fitur */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px 24px;
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .feature-card .icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.2rem;
+    }
+    .icon-blue { background: #eff6ff; }
+    .icon-teal { background: #f0fdfa; }
+    .icon-red { background: #fef2f2; }
+    .icon-purple { background: #f5f3ff; }
+    .icon-orange { background: #fff7ed; }
+    .icon-green { background: #f0fdf4; }
+    .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.9rem; color: #64748b; }
+
+    /* CMS */
+    .cms-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .cms-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .cms-step .num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .cms-step .content h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .cms-step .content p { font-size: 0.9rem; color: #64748b; }
+
+    .cms-note {
+      margin-top: 32px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: #92400e;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Keunggulan */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .benefit-item {
+      text-align: center;
+      padding: 24px;
+    }
+    .benefit-item .emoji { font-size: 2rem; margin-bottom: 8px; }
+    .benefit-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+    .benefit-item p { font-size: 0.85rem; color: #64748b; }
+
+    /* Kontak */
+    .cta-section {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #0d9488 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .cta-section h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+    .cta-section p { color: rgba(255,255,255,0.8); max-width: 500px; margin: 0 auto 24px; }
+    .cta-section .contact-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 16px 28px;
+      font-size: 1rem;
+      margin: 0 8px 8px;
+    }
+    .cta-section .contact-box .label { color: rgba(255,255,255,0.6); font-size: 0.8rem; }
+    .cta-section .contact-box .value { color: #fff; font-weight: 600; font-size: 1.05rem; }
+
+    footer {
+      text-align: center;
+      padding: 32px 0;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .hero { padding: 40px 0 32px; }
+      section { padding: 32px 0; }
+      .feature-card, .benefit-item { break-inside: avoid; }
+      .cta-section { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.6rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .features-grid, .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .section-title h2 { font-size: 1.4rem; }
+      .pricing-breakdown { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 480px) {
+      .features-grid, .benefits-grid { grid-template-columns: 1fr; }
+      .hero .meta { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="badge">PROPOSAL</div>
+    <h1>Website Profil Perusahaan<br/>MegaVin — PT Mars Lestari</h1>
+    <p>Website resmi yang elegan, modern, dan mudah dikelola sendiri. Dibangun dengan teknologi terbaru untuk memperkuat citra merek di era digital.</p>
+    <div class="meta">
+      <span><strong>Dibuat untuk</strong> PT Mars Lestari</span>
+      <span><strong>Jenis</strong> Company Profile + CMS</span>
+      <span><strong>Platform</strong> Website Responsif</span>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section>
+  <div class="container">
+    <div class="section-title">
+      <div class="divider"></div>
+      <h2>Apa yang Akan Dibangun?</h2>
+      <p>Sebuah website profesional yang menjadi pusat informasi sekaligus etalase digital MegaVin.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Website ini dirancang sebagai <strong>pusat informasi digital</strong> untuk PT Mars Lestari (MegaVin). 
+          Mulai dari profil perusahaan, katalog produk, sertifikasi, galeri media, hingga formulir kontak 
+          — semua dalam satu tempat yang rapi dan mudah diakses dari mana saja.
+        </p>
+        <p>
+          Yang membedakan: Anda bisa <strong>mengelola sendiri</strong> seluruh konten website tanpa harus 
+          mengerti coding. Cukup login ke panel CMS (Content Management System), edit seperti menulis 
+          di Microsoft Word, dan publikasi. Semua perubahan langsung tampil di website.
+        </p>
+        <ul>
+          <li>Landing page profesional yang memukau</li>
+          <li>Katalog produk lengkap dengan foto</li>
+          <li>Halaman perusahaan, sertifikasi, pabrik, galeri</li>
+          <li>Formulir kontak & integrasi WhatsApp</li>
+          <li>Panel kontrol untuk kelola konten sendiri</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <div class="mock-device">
+          <div class="mock-bar"><span></span><span></span><span></span></div>
+          <div class="mock-line"></div>
+          <div class="mock-line"></div>
+          <div class="mock-line"></div>
+          <div class="mock-line" style="width:65%"></div>
+          <div class="mock-line" style="width:45%"></div>
+        </div>
+        <p class="caption">Tampilan website di berbagai perangkat — desktop, tablet, dan ponsel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="section-title">
+      <div class="divider"></div>
+      <h2>Fitur Lengkap</h2>
+      <p>Semua yang Anda butuhkan untuk tampil profesional di dunia digital.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon icon-blue">🖥️</div>
+        <h3>Landing Page Hero</h3>
+        <p>Halaman depan dengan teks, gambar, dan statistik perusahaan yang bisa diganti kapan saja.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon icon-teal">📦</div>
+        <h3>Katalog Produk</h3>
+        <p>Tampilkan semua varian produk dengan foto, deskripsi, fitur, dan tombol pesan WhatsApp.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon icon-red">📸</div>
+        <h3>Galeri Media</h3>
+        <p>Dokumentasi pabrik, produk, dan kegiatan. Bisa diklik untuk tampilan besar (lightbox).</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon icon-purple">🏭</div>
+        <h3>Profil Perusahaan</h3>
+        <p>Halaman tentang kami, pabrik & fasilitas, sertifikasi, dan sejarah — semua dari CMS.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon icon-orange">📞</div>
+        <h3>Kontak & WhatsApp</h3>
+        <p>Formulir pesan langsung ke database, tombol WhatsApp melayang, dan peta Google Maps.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon icon-green">⚙️</div>
+        <h3>Panel CMS (Sanity)</h3>
+        <p>Kelola teks, foto, produk, galeri, dan sertifikasi lewat dashboard yang mudah dipakai.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CMS -->
+<section>
+  <div class="container">
+    <div class="section-title">
+      <div class="divider"></div>
+      <h2>Cara Mengelola Website</h2>
+      <p>Tanpa perlu pengetahuan coding. Semua dikelola lewat dashboard yang intuitif.</p>
+    </div>
+    <div class="cms-steps">
+      <div class="cms-step">
+        <div class="num">1</div>
+        <div class="content">
+          <h3>Buka Panel CMS</h3>
+          <p>Kunjungi alamat website Anda, tambahkan <strong>/studio</strong> di belakangnya (contoh: www.megavin.co.id/studio). Login dengan akun yang sudah disiapkan.</p>
+        </div>
+      </div>
+      <div class="cms-step">
+        <div class="num">2</div>
+        <div class="content">
+          <h3>Pilih Bagian yang Ingin Diubah</h3>
+          <p>Di dashboard, Anda akan melihat menu seperti "Produk MegaVin", "Galeri Media", "Informasi Perusahaan", dll. Klik salah satu untuk mengedit.</p>
+        </div>
+      </div>
+      <div class="cms-step">
+        <div class="num">3</div>
+        <div class="content">
+          <h3>Edit Konten</h3>
+          <p>Ubah teks, ganti foto, atau tambah data baru — semuanya dengan form yang mudah dipahami. Ingin ganti foto produk? Tinggal klik "Upload" dan pilih gambar.</p>
+        </div>
+      </div>
+      <div class="cms-step">
+        <div class="num">4</div>
+        <div class="content">
+          <h3>Publikasi</h3>
+          <p>Setelah selesai, klik tombol "Publish". Perubahan Anda langsung tampil di website dalam hitungan menit. Tidak perlu menghubungi siapa pun.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cms-note">
+      💡 <strong>Tips:</strong> Anda juga bisa menyimpan perubahan sebagai draf dulu tanpa dipublikasikan.
+      Cocok jika ingin menyiapkan konten lebih dulu sebelum ditayangkan.
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section style="background:#fff;">
+  <div class="container">
+    <div class="section-title">
+      <div class="divider"></div>
+      <p class="badge badge-dark" style="margin-bottom:12px;">💸 INVESTASI RINGAN, DAMPAK BESAR</p>
+      <h2 style="font-size:2rem;">Cuma Rp 1,75 Juta untuk Website<br/>yang Bisa Dikelola Sendiri</h2>
+      <p style="max-width:550px;margin:0 auto;">Bandingkan dengan biaya sewa web developer tiap kali mau ganti konten — dengan CMS ini, Anda cukup edit sendiri, gratis selamanya.</p>
+    </div>
+
+    <div style="max-width:680px;margin:0 auto;">
+      <!-- Kartu utama: yang dibayar SEKARANG -->
+      <div style="background:linear-gradient(135deg,#1e3a8a,#1e40af);color:#fff;border-radius:20px;padding:40px 36px;text-align:center;box-shadow:0 8px 32px rgba(30,58,138,0.2);">
+        <div style="font-size:0.85rem;text-transform:uppercase;letter-spacing:2px;opacity:0.8;margin-bottom:8px;">Yang Anda Bayar — SEKALI SAJA</div>
+        <div style="font-size:3rem;font-weight:800;line-height:1.1;">Rp 1.750.000</div>
+        <div style="font-size:0.95rem;opacity:0.75;margin-top:4px;">untuk pembuatan website + CMS + <strong>domain 1 tahun pertama</strong>. Tanpa biaya bulanan.</div>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+          <span style="background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:500;">✅ Website responsive</span>
+          <span style="background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:500;">✅ Panel CMS Sanity</span>
+          <span style="background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:500;">✅ Katalog produk</span>
+          <span style="background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:500;">✅ Galeri + lightbox</span>
+          <span style="background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:500;">✅ Form kontak + WhatsApp</span>
+          <span style="background:rgba(255,255,255,0.15);padding:6px 16px;border-radius:20px;font-size:0.85rem;font-weight:500;">✅ SEO + loading cepat</span>
+        </div>
+      </div>
+
+      <!-- Breakdown: biaya rutin & gratis -->
+      <div class="pricing-breakdown" style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="background:#fff;border:2px solid #fef08a;border-radius:14px;padding:24px;">
+          <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:#a16207;font-weight:600;">Biaya Tahun Selanjutnya</div>
+          <div style="font-size:1.6rem;font-weight:700;color:#0f172a;margin-top:4px;">Rp 250.000</div>
+          <div style="font-size:0.85rem;color:#64748b;margin-top:2px;">Hanya untuk <strong>domain per tahun</strong>. Tahun pertama <strong>sudah termasuk</strong> dalam paket di atas.</div>
+          <div style="margin-top:10px;font-size:0.8rem;color:#a16207;background:#fefce8;padding:6px 10px;border-radius:6px;">⚠️ Harga domain tergantung ekstensi (.com, .co.id, .id, dll)</div>
+        </div>
+        <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:14px;padding:24px;">
+          <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:#166534;font-weight:600;">Gratis Selamanya</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:#166534;">
+              <span style="background:#22c55e;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">✓</span>
+              Hosting Vercel (cepat, server Google Cloud)
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:#166534;">
+              <span style="background:#22c55e;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">✓</span>
+              CMS Sanity (hingga 100rb catatan)
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:#166534;">
+              <span style="background:#22c55e;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">✓</span>
+              SSL / HTTPS (keamanan website)
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:0.9rem;color:#166534;">
+              <span style="background:#22c55e;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;flex-shrink:0;">✓</span>
+              Update & maintenance konten
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ringkasan total -->
+    <div style="max-width:680px;margin:28px auto 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 24px;text-align:center;">
+      <p style="font-size:0.9rem;color:#475569;">
+        <strong>Kesimpulan:</strong> Cukup bayar <strong>Rp 1.750.000</strong> sekali — sudah termasuk pembuatan website + domain 1 tahun pertama.
+        Tahun berikutnya hanya bayar domain saja <strong>± Rp 250.000/tahun</strong>. Tidak ada biaya bulanan atau biaya tersembunyi.
+      </p>
+    </div>
+
+    <!-- Perbandingan nilai -->
+    <div style="max-width:680px;margin:20px auto 0;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+      <div style="background:#fef2f2;border-radius:10px;padding:12px 18px;font-size:0.85rem;color:#991b1b;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">🏷️</span> Jasa pembuatan website serupa biasanya <strong>Rp 3–8 juta</strong>
+      </div>
+      <div style="background:#f0fdfa;border-radius:10px;padding:12px 18px;font-size:0.85rem;color:#115e59;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:1.2rem;">🎯</span> Harga ini khusus website profile + CMS, tanpa markup agensi
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section style="background:#fef2f2;">
+  <div class="container" style="text-align:center;">
+    <div class="section-title">
+      <div class="divider"></div>
+      <h2>Demo Website</h2>
+    </div>
+    <p style="font-size:1.05rem;color:#475569;max-width:600px;margin:0 auto;">
+      Website ini sudah aktif dan bisa dilihat langsung di
+      <br />
+      <a href="https://megavin.vercel.app" target="_blank" rel="noopener noreferrer" style="color:#dc2626;font-weight:700;font-size:1.2rem;text-decoration:underline;">megavin.vercel.app</a>
+    </p>
+    <div style="margin-top:20px;background:#fff;border:2px solid #fecaca;border-radius:12px;padding:20px 24px;max-width:580px;margin-left:auto;margin-right:auto;">
+      <p style="font-size:0.95rem;color:#991b1b;font-weight:600;">⚠️ Demo hanya aktif selama <strong>7 hari</strong> sejak proposal ini diberikan.</p>
+      <p style="font-size:0.9rem;color:#b91c1c;margin-top:4px;">Jika tidak ada konfirmasi dalam waktu tersebut, demo akan otomatis ditakedown.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA -->
+<section>
+  <div class="container">
+    <div class="section-title">
+      <div class="divider"></div>
+      <h2>Kenapa Pilih Solusi Ini?</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="emoji">⚡</div>
+        <h4>Cepat & Ringan</h4>
+        <p>Website dibangun dengan teknologi modern yang membuat loading super cepat.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="emoji">📱</div>
+        <h4>Responsif</h4>
+        <p>Tampil sempurna di desktop, tablet, maupun ponsel pelanggan Anda.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="emoji">🔍</div>
+        <h4>Ramah SEO</h4>
+        <p>Teroptimasi untuk mesin pencari Google sehingga mudah ditemukan.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="emoji">✏️</div>
+        <h4>Mudah Dikelola</h4>
+        <p>Panel CMS yang user-friendly — tidak perlu jago coding untuk mengupdate konten.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="emoji">🔒</div>
+        <h4>Aman & Stabil</h4>
+        <p>Hosting di Vercel (infrastruktur Google Cloud) dengan SSL gratis dan uptime 99,9%.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="emoji">💬</div>
+        <h4>Dukungan Penuh</h4>
+        <p>Panduan penggunaan CMS + siap membantu jika ada kendala.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Tertarik? Diskusikan Lebih Lanjut</h2>
+    <p>Silakan hubungi kami untuk konsultasi gratis tanpa kewajiban.</p>
+    <p style="margin-bottom:16px;color:rgba(255,255,255,0.7);font-size:0.9rem;">Hubungi saya langsung:</p>
+    <div class="contact-box">
+      <div>
+        <div class="label">Nama</div>
+        <div class="value">Arizli Romadhon</div>
+      </div>
+    </div>
+    <div class="contact-box">
+      <div>
+        <div class="label">WhatsApp</div>
+        <div class="value">0895-2679-4973</div>
+      </div>
+    </div>
+    <div class="contact-box">
+      <div>
+        <div class="label">Email</div>
+        <div class="value">arielromadhon7@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Proposal Website MegaVin &mdash; PT Mars Lestari &bull; Dibuat pada Juni 2026
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+== SUBJECT ==
+Penawaran Website Profil Perusahaan — MegaVin (PT Mars Lestari)
+
+== ISI EMAIL ==
+
+Kepada Yth.
+Direksi PT Mars Lestari
+di Tempat
+
+Dengan hormat,
+
+Saya ingin mengajukan proposal pembuatan website profil resmi untuk MegaVin (PT Mars Lestari). Website ini sudah siap dan bisa langsung dilihat hasilnya melalui tautan di bawah.
+
+LIHAT DEMO: megavin.vercel.app
+
+Sekilas tentang websitenya:
+- Tampilan modern, responsif (bisa diakses via HP/tablet/komputer)
+- Informasi lengkap: profil perusahaan, produk, galeri, sertifikasi, pabrik, kontak
+- Setiap produk dilengkapi tombol "Pesan via WhatsApp" untuk memudahkan pelanggan memesan langsung
+- Galeri foto yang bisa diklik untuk tampilan besar (lightbox)
+- Google Maps terintegrasi untuk menunjukkan lokasi pabrik dan kantor
+- Form kontak yang terhubung langsung ke dashboard admin
+
+Yang paling penting: website ini dilengkapi panel CMS (Content Management System). Artinya, ke depannya Bapak/Ibu bisa mengelola sendiri seluruh konten website — mengganti teks, menambah produk, mengupload foto — tanpa perlu bantuan programmer. Cukup login ke panel, edit, lalu publikasi. Semudah menulis di Word.
+
+Biaya pembuatan website ini adalah Rp 1.750.000 (sudah termasuk domain 1 tahun pertama). Untuk tahun berikutnya, hanya perlu bayar domain ±Rp 250.000/tahun. Tidak ada biaya bulanan atau biaya tersembunyi.
+
+Link proposal lengkap (berisi fitur, cara pakai CMS, rincian biaya):
+megavin.vercel.app/proposal.html
+
+⚠️ Perlu diketahui: demo website ini hanya aktif selama 7 hari. Jika dalam waktu tersebut belum ada konfirmasi, demo akan otomatis ditakedown.
+
+Jika berkenan, saya siap bertemu atau diskusi lebih lanjut via WhatsApp/telepon kapan saja.
+
+Terima kasih atas perhatian Bapak/Ibu. Saya sangat antusias untuk membantu MegaVin memiliki website yang profesional dan mudah dikelola sendiri.
+
+Hormat saya,
+
+Arizli Romadhon
+0895-2679-4973
+arielromadhon7@gmail.com
